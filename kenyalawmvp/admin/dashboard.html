@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Employee Dashboard</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f7f9fc;
+        padding: 40px;
+      }
+      h1 {
+        color: #1c4e80;
+      }
+      .panel {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        width: 400px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+      input,
+      textarea,
+      select,
+      button {
+        display: block;
+        width: 100%;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+      button {
+        background: #1c4e80;
+        color: white;
+        border: none;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #163b60;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Employee Dashboard</h1>
+    <button onclick="logout()">Logout</button>
+    <div class="panel">
+      <h2>Upload Case</h2>
+      <select id="courtSelect"></select>
+      <input id="case_number" placeholder="Case Number" />
+      <input id="title" placeholder="Case Title" />
+      <textarea id="summary" placeholder="Case Summary"></textarea>
+      <button onclick="uploadCase()">Upload</button>
+      <p id="uploadResult"></p>
+    </div>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Employee Login</title>
+    <style>
+      body {
+        font-family: 'Segoe UI', sans-serif;
+        background: #f0f3f9;
+        padding: 50px;
+      }
+      .box {
+        background: white;
+        padding: 30px;
+        width: 300px;
+        margin: auto;
+        border-radius: 12px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      input,
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+      }
+      button {
+        background: #1c4e80;
+        color: white;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #163b60;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>Employee Login</h2>
+      <input id="username" placeholder="Username" />
+      <input id="password" type="password" placeholder="Password" />
+      <button onclick="login()">Login</button>
+      <p id="result"></p>
+    </div>
+    <script src="admin.js"></script>
+  </body>
+</html>

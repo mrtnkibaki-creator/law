@@ -1,0 +1,75 @@
+<script>
+  const API = location.origin + '/api';
+  const content = document.getElementById('content');
+
+  const statusColors = {
+    Representation: 'green',
+    'No Representation': 'red',
+    'Pending Judgement': 'purple',
+    'Pending Hearing': 'pink',
+  };
+
+  async function loadCounties() {
+    const res = await fetch(API + '/counties');
+    const counties = await res.json();
+    content.innerHTML = '<h2>Select a County</h2>';
+    const list = document.createElement('div');
+    list.className = 'list';
+    counties.forEach((c) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.textContent = c.name;
+      card.onclick = () => loadCourts(c);
+      list.appendChild(card);
+    });
+    content.appendChild(list);
+  }
+
+  async function loadCourts(county) {
+    const res = await fetch(`${API}/courts/${county.id}`);
+    const courts = await res.json();
+    content.innerHTML = `<h2>${county.name} County - Courts</h2>`;
+    const list = document.createElement('div');
+    list.className = 'list';
+    courts.forEach((court) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.textContent = `${court.name} (${court.court_type})`;
+      card.onclick = () => loadCases(court, county);
+      list.appendChild(card);
+    });
+    content.appendChild(list);
+    const back = document.createElement('div');
+    back.className = 'back-btn';
+    back.textContent = '← Back to Counties';
+    back.onclick = loadCounties;
+    content.appendChild(back);
+  }
+
+  async function loadCases(court, county) {
+    const res = await fetch(`${API}/cases/${court.id}`);
+    const cases = await res.json();
+    content.innerHTML = `<h2>${court.name} - Weekly Causelist</h2>`;
+    const list = document.createElement('div');
+    list.className = 'list';
+    cases.forEach((cs) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const color = statusColors[cs.status] || 'gray';
+      card.innerHTML = `
+      <strong>${cs.title}</strong><br>
+      <small>${cs.date}</small><br>
+      <span style="color:${color}; font-weight:bold;">${cs.status}</span>
+    `;
+      list.appendChild(card);
+    });
+    content.appendChild(list);
+    const back = document.createElement('div');
+    back.className = 'back-btn';
+    back.textContent = `← Back to ${county.name} Courts`;
+    back.onclick = () => loadCourts(county);
+    content.appendChild(back);
+  }
+
+  loadCounties();
+</script>
